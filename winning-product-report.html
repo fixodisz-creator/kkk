@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winning Product Report 2026</title>
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --card: #13131a;
+    --card2: #1a1a24;
+    --border: #2a2a3a;
+    --accent: #6c63ff;
+    --accent2: #ff6584;
+    --accent3: #43e97b;
+    --accent4: #f9ca24;
+    --text: #e8e8f0;
+    --muted: #8888aa;
+    --green: #43e97b;
+    --red: #ff4757;
+    --orange: #ffa502;
+    --yellow: #f9ca24;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,15,0.95); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem; display: flex; align-items: center; gap: 2rem; height: 56px;
+  }
+  nav .logo { font-weight: 800; font-size: 1rem; color: var(--accent); letter-spacing: 0.05em; white-space: nowrap; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; white-space: nowrap; }
+  nav a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    text-align: center; padding: 80px 2rem 60px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(108,99,255,0.15) 0%, transparent 70%);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero .badge { display: inline-block; background: rgba(108,99,255,0.15); border: 1px solid rgba(108,99,255,0.4); color: var(--accent); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 14px; border-radius: 20px; margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 16px; }
+  .hero h1 span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero p { color: var(--muted); font-size: 1.05rem; max-width: 600px; margin: 0 auto 32px; }
+  .hero-meta { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; }
+  .hero-meta span { color: var(--muted); font-size: 0.82rem; }
+  .hero-meta strong { color: var(--text); }
+
+  /* LAYOUT */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+  section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+  section:last-child { border-bottom: none; }
+  .section-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  h2 { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; margin-bottom: 8px; }
+  .section-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 40px; }
+
+  /* VERDICT BANNER */
+  .verdict-banner {
+    background: linear-gradient(135deg, rgba(67,233,123,0.1), rgba(108,99,255,0.1));
+    border: 1px solid rgba(67,233,123,0.3); border-radius: 16px;
+    padding: 32px 40px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .verdict-go { font-size: 3rem; font-weight: 900; color: var(--green); line-height: 1; }
+  .verdict-text h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 6px; }
+  .verdict-text p { color: var(--muted); font-size: 0.9rem; max-width: 600px; }
+
+  /* SCORE CARDS */
+  .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .score-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 24px; position: relative; overflow: hidden;
+  }
+  .score-card.winner { border-color: rgba(108,99,255,0.5); }
+  .score-card.winner::before { content: '★ TOP PICK'; position: absolute; top: 14px; right: 14px; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; color: var(--accent); background: rgba(108,99,255,0.15); padding: 3px 10px; border-radius: 20px; }
+  .score-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .score-card .category { font-size: 0.78rem; color: var(--muted); margin-bottom: 16px; }
+  .score-bar { background: var(--border); border-radius: 8px; height: 8px; margin-bottom: 8px; overflow: hidden; }
+  .score-bar-fill { height: 100%; border-radius: 8px; transition: width 1s ease; }
+  .score-num { font-size: 2rem; font-weight: 900; }
+  .score-label { font-size: 0.72rem; color: var(--muted); }
+  .score-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .tag { font-size: 0.72rem; padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+  .tag-green { background: rgba(67,233,123,0.1); color: var(--green); border: 1px solid rgba(67,233,123,0.2); }
+  .tag-purple { background: rgba(108,99,255,0.1); color: var(--accent); border: 1px solid rgba(108,99,255,0.2); }
+  .tag-yellow { background: rgba(249,202,36,0.1); color: var(--yellow); border: 1px solid rgba(249,202,36,0.2); }
+  .tag-red { background: rgba(255,71,87,0.1); color: var(--red); border: 1px solid rgba(255,71,87,0.2); }
+  .tag-orange { background: rgba(255,165,2,0.1); color: var(--orange); border: 1px solid rgba(255,165,2,0.2); }
+
+  /* COMPETITORS TABLE */
+  .comp-table { width: 100%; border-collapse: collapse; }
+  .comp-table th { text-align: left; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .comp-table td { padding: 16px; border-bottom: 1px solid rgba(42,42,58,0.5); font-size: 0.9rem; vertical-align: top; }
+  .comp-table tr:last-child td { border-bottom: none; }
+  .comp-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .threat-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+  .comp-name { font-weight: 700; }
+  .comp-cat { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+  /* WHITESPACE */
+  .whitespace-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .ws-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+  .ws-card .ws-icon { font-size: 2rem; margin-bottom: 12px; }
+  .ws-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+  .ws-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+  .ws-badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 10px; border-radius: 20px; margin-top: 12px; }
+
+  /* AD ANGLES */
+  .angles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .angle-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+  .angle-num { font-size: 0.7rem; font-weight: 700; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 8px; }
+  .angle-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+  .hook-box { background: var(--card2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 10px 14px; margin: 10px 0; font-size: 0.82rem; color: var(--text); font-style: italic; }
+  .angle-card .detail { font-size: 0.82rem; color: var(--muted); margin-top: 8px; line-height: 1.7; }
+  .emotion-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .emotion-pill { font-size: 0.68rem; padding: 2px 8px; border-radius: 20px; background: rgba(108,99,255,0.1); color: var(--accent); border: 1px solid rgba(108,99,255,0.2); }
+
+  /* FATIGUE */
+  .fatigue-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .fatigue-list li { background: var(--card); border: 1px solid rgba(255,71,87,0.2); border-radius: 10px; padding: 14px 16px; font-size: 0.85rem; display: flex; gap: 10px; align-items: flex-start; }
+  .fatigue-list li::before { content: '✕'; color: var(--red); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+  /* VoC */
+  .voc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media(max-width: 700px) { .voc-grid { grid-template-columns: 1fr; } }
+  .quote-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .quote-list li { background: var(--card); border-radius: 10px; padding: 12px 16px; font-size: 0.83rem; color: var(--text); line-height: 1.6; border-left: 3px solid; }
+  .quote-list li.pain { border-color: var(--red); }
+  .quote-list li.desire { border-color: var(--green); }
+  .quote-list li .source { font-size: 0.7rem; color: var(--muted); margin-top: 4px; }
+
+  /* FAILED SOLUTIONS */
+  .failed-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .failed-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .failed-card .product { font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+  .failed-card .cat-pill { font-size: 0.68rem; padding: 2px 8px; border-radius: 20px; background: rgba(255,71,87,0.1); color: var(--red); border: 1px solid rgba(255,71,87,0.2); margin-bottom: 10px; display: inline-block; }
+  .failed-card .why { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+  /* FORMATS TABLE */
+  .formats-table { width: 100%; border-collapse: collapse; }
+  .formats-table th { text-align: left; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  .formats-table td { padding: 14px 16px; border-bottom: 1px solid rgba(42,42,58,0.5); font-size: 0.88rem; vertical-align: top; }
+  .rank-num { font-weight: 800; color: var(--accent); }
+
+  /* STRATEGY */
+  .strategy-box { background: linear-gradient(135deg, rgba(108,99,255,0.08), rgba(255,101,132,0.08)); border: 1px solid rgba(108,99,255,0.3); border-radius: 16px; padding: 36px; }
+  .strategy-box h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
+  .strategy-box .mechanism { background: var(--card); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 20px 0; font-size: 1rem; font-weight: 600; }
+  .strategy-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 24px; }
+  .step { background: var(--card); border-radius: 10px; padding: 16px; }
+  .step .step-num { font-size: 0.7rem; font-weight: 700; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 6px; }
+  .step h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
+  .step p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+
+  /* BUNDLE */
+  .bundle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .bundle-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; }
+  .bundle-card.hero { border-color: rgba(108,99,255,0.5); position: relative; }
+  .bundle-card.hero::before { content: 'HERO SKU'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); font-size: 0.65rem; font-weight: 800; letter-spacing: 0.1em; background: var(--accent); color: white; padding: 3px 12px; border-radius: 20px; }
+  .bundle-card .price { font-size: 1.6rem; font-weight: 900; margin: 10px 0 4px; }
+  .bundle-card .price-sub { font-size: 0.75rem; color: var(--muted); }
+  .bundle-card h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+  .bundle-card p { font-size: 0.78rem; color: var(--muted); }
+  .margin-pill { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 2px 10px; border-radius: 20px; background: rgba(67,233,123,0.1); color: var(--green); border: 1px solid rgba(67,233,123,0.2); margin-top: 10px; }
+
+  /* CHANNELS */
+  .channels-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .channel-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; display: flex; gap: 14px; align-items: flex-start; }
+  .channel-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .channel-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+  .channel-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+  .channel-order { font-size: 0.68rem; font-weight: 700; color: var(--accent); letter-spacing: 0.1em; margin-bottom: 4px; }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .checklist li { display: flex; gap: 12px; align-items: flex-start; font-size: 0.88rem; }
+  .checklist li .check { color: var(--green); font-weight: 800; flex-shrink: 0; margin-top: 2px; }
+  .checklist li .warn { color: var(--orange); font-weight: 800; flex-shrink: 0; margin-top: 2px; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 32px; overflow-x: auto; }
+  .tab { padding: 10px 20px; font-size: 0.85rem; font-weight: 600; color: var(--muted); background: none; border: none; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; white-space: nowrap; }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* MISC */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  @media(max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+  .info-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(42,42,58,0.5); font-size: 0.88rem; }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .label { color: var(--muted); }
+  .info-row .value { font-weight: 600; }
+  footer { text-align: center; padding: 40px; color: var(--muted); font-size: 0.8rem; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">▲ PRODUCT INTEL 2026</span>
+  <a href="#verdict">Verdict</a>
+  <a href="#scores">Scores</a>
+  <a href="#competitors">Competitors</a>
+  <a href="#whitespace">Whitespace</a>
+  <a href="#ads">Ad Angles</a>
+  <a href="#voc">Voice of Customer</a>
+  <a href="#strategy">Strategy</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">Market Intelligence Report · April 2026</div>
+  <h1>Find Your <span>Winning Product</span><br>Before Anyone Else</h1>
+  <p>Full market research across Amazon, TikTok Shop, Meta Ads, Reddit, and Trustpilot — synthesized into one actionable report.</p>
+  <div class="hero-meta">
+    <span><strong>~85</strong> sources analyzed</span>
+    <span><strong>3</strong> product opportunities scored</span>
+    <span><strong>1</strong> go/no-go verdict</span>
+    <span><strong>April 14, 2026</strong></span>
+  </div>
+</div>
+
+<!-- VERDICT -->
+<section id="verdict">
+  <div class="container">
+    <div class="section-label">Final Verdict</div>
+    <h2>The Winning Play</h2>
+    <p class="section-sub">Based on trend velocity, margin, competition, and ad playbook alignment.</p>
+
+    <div class="verdict-banner">
+      <div class="verdict-go">GO ✓</div>
+      <div class="verdict-text">
+        <h3>K-Beauty Skin-Brightening Bundle — Triple-Action Formula</h3>
+        <p>Kojic Acid + Niacinamide + Tranexamic Acid, positioned as a "30-Day Skin Challenge" bundle. Fastest trend velocity of any product category in 2026. TikTok Shop-native. 55–72% gross margin. Clear mechanism to own. Proven by Medicube ($100M+ TikTok Shop revenue) — but their positioning weakness is price and no challenge format.</p>
+      </div>
+    </div>
+
+    <div class="checklist">
+      <li><span class="check">✓</span> <span>+1,600% TikTok search growth on Kojic Acid. Beauty is 22–42% of TikTok Shop GMV.</span></li>
+      <li><span class="check">✓</span> <span>55–72% gross margin on private-label. Bundles push AOV to $55–65.</span></li>
+      <li><span class="check">✓</span> <span>Ownable mechanism: "Triple-Action Brightening" differentiates from single-active competitors.</span></li>
+      <li><span class="check">✓</span> <span>Before/after + mechanism revelation = proven conversion formula on TikTok + Meta.</span></li>
+      <li><span class="check">✓</span> <span>Subscription refill model creates compounding LTV after the initial challenge kit.</span></li>
+      <li><span class="warn">⚠</span> <span>Medicube is formidable. Must compete on mechanism story + price ($35–65 vs. their $40–95).</span></li>
+      <li><span class="warn">⚠</span> <span>Wellness trust deficit is real — clinical language and ingredient transparency are non-negotiable.</span></li>
+    </div>
+  </div>
+</section>
+
+<!-- OPPORTUNITY SCORES -->
+<section id="scores">
+  <div class="container">
+    <div class="section-label">Opportunity Scoring</div>
+    <h2>3 Products Ranked</h2>
+    <p class="section-sub">Scored across trend momentum, margin, competition level, ad playbook fit, and platform alignment.</p>
+
+    <div class="score-grid">
+
+      <div class="score-card winner">
+        <h3>Skin-Brightening Skincare Bundle</h3>
+        <div class="category">K-Beauty · Kojic Acid · Niacinamide · Tranexamic Acid</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:82%; background: linear-gradient(90deg, #6c63ff, #ff6584);"></div></div>
+        <div class="score-num" style="color:#6c63ff;">82</div>
+        <div class="score-label">/ 100 Opportunity Score</div>
+        <div class="info-row" style="margin-top:16px;"><span class="label">Confidence</span><span class="value" style="color:var(--green);">HIGH</span></div>
+        <div class="info-row"><span class="label">Best Platform</span><span class="value">TikTok Shop + Amazon</span></div>
+        <div class="info-row"><span class="label">Price Range</span><span class="value">$18 – $85</span></div>
+        <div class="info-row"><span class="label">Gross Margin</span><span class="value" style="color:var(--green);">55 – 72%</span></div>
+        <div class="info-row"><span class="label">Competition</span><span class="value" style="color:var(--orange);">Medium-High</span></div>
+        <div class="score-tags">
+          <span class="tag tag-green">Explosive Growth</span>
+          <span class="tag tag-purple">TikTok Native</span>
+          <span class="tag tag-green">Subscription Moat</span>
+        </div>
+      </div>
+
+      <div class="score-card">
+        <h3>No-Subscription Smart Ring</h3>
+        <div class="category">Sleep-Focused Biometric Wearable · HRV · SpO2</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:78%; background: linear-gradient(90deg, #43e97b, #38f9d7);"></div></div>
+        <div class="score-num" style="color:#43e97b;">78</div>
+        <div class="score-label">/ 100 Opportunity Score</div>
+        <div class="info-row" style="margin-top:16px;"><span class="label">Confidence</span><span class="value" style="color:var(--yellow);">MEDIUM-HIGH</span></div>
+        <div class="info-row"><span class="label">Best Platform</span><span class="value">Amazon + Shopify DTC</span></div>
+        <div class="info-row"><span class="label">Price Range</span><span class="value">$89 – $450</span></div>
+        <div class="info-row"><span class="label">Gross Margin</span><span class="value" style="color:var(--green);">45 – 60%</span></div>
+        <div class="info-row"><span class="label">Competition</span><span class="value" style="color:var(--yellow);">Medium</span></div>
+        <div class="score-tags">
+          <span class="tag tag-green">Clear Whitespace</span>
+          <span class="tag tag-yellow">Hardware Risk</span>
+          <span class="tag tag-purple">Sleep Trend</span>
+        </div>
+      </div>
+
+      <div class="score-card">
+        <h3>Waterless Eco Consumables</h3>
+        <div class="category">Solid Bars · Concentrated Tablets · Refill Systems</div>
+        <div class="score-bar"><div class="score-bar-fill" style="width:74%; background: linear-gradient(90deg, #f9ca24, #f0932b);"></div></div>
+        <div class="score-num" style="color:#f9ca24;">74</div>
+        <div class="score-label">/ 100 Opportunity Score</div>
+        <div class="info-row" style="margin-top:16px;"><span class="label">Confidence</span><span class="value" style="color:var(--green);">HIGH</span></div>
+        <div class="info-row"><span class="label">Best Platform</span><span class="value">Shopify DTC + Amazon</span></div>
+        <div class="info-row"><span class="label">Price Range</span><span class="value">$8 – $75</span></div>
+        <div class="info-row"><span class="label">Gross Margin</span><span class="value" style="color:var(--green);">65 – 80%</span></div>
+        <div class="info-row"><span class="label">Competition</span><span class="value" style="color:var(--green);">Low-Medium</span></div>
+        <div class="score-tags">
+          <span class="tag tag-green">Highest Margin</span>
+          <span class="tag tag-green">Structural Trend</span>
+          <span class="tag tag-yellow">Slower Burn</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITORS -->
+<section id="competitors">
+  <div class="container">
+    <div class="section-label">Competitive Landscape</div>
+    <h2>Top 5 Competitors by Threat</h2>
+    <p class="section-sub">Ranked by how dangerous they are to a new market entrant. Red = direct threat. Orange = medium. Yellow = manageable.</p>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Competitor</th>
+          <th>Category</th>
+          <th>Positioning Claim</th>
+          <th>Their Weakness</th>
+          <th>Threat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>#1</strong></td>
+          <td><div class="comp-name">Medicube</div><div class="comp-cat">K-Beauty · Korea</div></td>
+          <td>Skincare</td>
+          <td>"Clinical-grade age management" — dermatologist-referenced, science-led</td>
+          <td>Premium price ($40–95). No challenge format. No subscription. No "mechanism education" in ads.</td>
+          <td><span class="threat-dot" style="background:var(--red)"></span><strong style="color:var(--red)">HIGHEST</strong></td>
+        </tr>
+        <tr>
+          <td><strong>#2</strong></td>
+          <td><div class="comp-name">Oura Ring</div><div class="comp-cat">Wearables · US</div></td>
+          <td>Smart Ring</td>
+          <td>"#1 smart ring — your body's most intelligent health coach"</td>
+          <td>$69.99/yr subscription is their #1 complaint on Reddit and Amazon reviews.</td>
+          <td><span class="threat-dot" style="background:var(--red)"></span><strong style="color:var(--red)">HIGH</strong></td>
+        </tr>
+        <tr>
+          <td><strong>#3</strong></td>
+          <td><div class="comp-name">Samsung Galaxy Ring</div><div class="comp-cat">Wearables · Korea</div></td>
+          <td>Smart Ring</td>
+          <td>"No subscription fee" — Galaxy ecosystem lock-in</td>
+          <td>Only works well with Samsung phones. Limited to Galaxy ecosystem users.</td>
+          <td><span class="threat-dot" style="background:var(--orange)"></span><strong style="color:var(--orange)">MEDIUM-HIGH</strong></td>
+        </tr>
+        <tr>
+          <td><strong>#4</strong></td>
+          <td><div class="comp-name">Blueland</div><div class="comp-cat">Eco Consumables · US</div></td>
+          <td>Cleaning Tablets</td>
+          <td>"Ditch single-use plastic forever" — refill-first DTC</td>
+          <td>Premium-priced. Limited to cleaning products. No personal care line.</td>
+          <td><span class="threat-dot" style="background:var(--orange)"></span><strong style="color:var(--orange)">MEDIUM</strong></td>
+        </tr>
+        <tr>
+          <td><strong>#5</strong></td>
+          <td><div class="comp-name">SeoulCeuticals</div><div class="comp-cat">Skincare · Amazon</div></td>
+          <td>Skincare</td>
+          <td>"K-Beauty meets Clinical Science" — Amazon FBA native</td>
+          <td>Weak brand story. No TikTok presence. Pure Amazon play = easy to outflank on social.</td>
+          <td><span class="threat-dot" style="background:var(--yellow)"></span><strong style="color:var(--yellow)">MANAGEABLE</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- WHITESPACE -->
+<section id="whitespace">
+  <div class="container">
+    <div class="section-label">Market Map</div>
+    <h2>Whitespace — Where the Market Is Open</h2>
+    <p class="section-sub">Three confirmed open lanes where demand is high but no dominant brand has claimed the territory.</p>
+
+    <div class="whitespace-grid">
+
+      <div class="ws-card" style="border-color: rgba(108,99,255,0.4);">
+        <div class="ws-icon">✨</div>
+        <h3>Triple-Action Brightening</h3>
+        <p>The skincare market is flooded with single-active products. Nobody owns the "three clinically-proven actives in one challenge kit" positioning at the $35–65 price point. Medicube plays clinical-premium. The gap is accessible-clinical with an education-first approach.</p>
+        <span class="ws-badge" style="background:rgba(108,99,255,0.1); color:var(--accent); border: 1px solid rgba(108,99,255,0.3);">ENTER NOW</span>
+      </div>
+
+      <div class="ws-card" style="border-color: rgba(67,233,123,0.4);">
+        <div class="ws-icon">💍</div>
+        <h3>No-Subscription Smart Ring</h3>
+        <p>Oura Ring's $69.99/year subscription is the single most-cited complaint in smart ring reviews. Samsung Galaxy Ring already moved on this — but their lock-in to the Galaxy ecosystem limits their TAM. A platform-agnostic, no-subscription ring at $99–149 has no current owner.</p>
+        <span class="ws-badge" style="background:rgba(67,233,123,0.1); color:var(--green); border: 1px solid rgba(67,233,123,0.3);">CLEAR OPENING</span>
+      </div>
+
+      <div class="ws-card" style="border-color: rgba(249,202,36,0.4);">
+        <div class="ws-icon">🌿</div>
+        <h3>Waterless Personal Care</h3>
+        <p>Solid shampoo, conditioner, and body bar bundles. The "skinimalism + zero waste" movement is structural, not a fad. Lowest competition of the three. 65–80% margin. 40–60% lower shipping cost vs. liquids. EU regulations now mandate supply chain transparency — tailwind for provenance-led brands.</p>
+        <span class="ws-badge" style="background:rgba(249,202,36,0.1); color:var(--yellow); border: 1px solid rgba(249,202,36,0.3);">SLOW BURN WIN</span>
+      </div>
+
+      <div class="ws-card" style="border-color: rgba(255,71,87,0.3);">
+        <div class="ws-icon">😴</div>
+        <h3>Personalized Sleep Stack</h3>
+        <p>Sleep is the #2 health priority for consumers AND the category with the most reported unmet needs (NIQ 2026). Wearables, mattresses, and supplements operate in silos. No brand has integrated the stack with biomarker personalization. High WTP. Entry point: at-home sleep test kit + AI protocol at ~$49/month.</p>
+        <span class="ws-badge" style="background:rgba(255,71,87,0.1); color:var(--red); border: 1px solid rgba(255,71,87,0.3);">LONGER RUNWAY</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ADS -->
+<section id="ads">
+  <div class="container">
+    <div class="section-label">Ads Intelligence</div>
+    <h2>Winning Ad Angles & Hooks</h2>
+    <p class="section-sub">What's actually converting on Meta and TikTok in 2026. Creative IS the targeting — your hook determines your audience.</p>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('angles')">Top 5 Angles</button>
+      <button class="tab" onclick="showTab('formats')">Format Rankings</button>
+      <button class="tab" onclick="showTab('fatigue')">Creative Fatigue ✕</button>
+      <button class="tab" onclick="showTab('objections')">Objection Handling</button>
+    </div>
+
+    <div id="angles" class="tab-content active">
+      <div class="angles-grid">
+
+        <div class="angle-card">
+          <div class="angle-num">ANGLE 01</div>
+          <h3>Problem-Agitation-Relief</h3>
+          <div class="hook-box">"If your skin breaks out every time the seasons change, watch this."</div>
+          <div class="hook-box">"Why does every [product category] do this ONE thing wrong?"</div>
+          <div class="detail">Lead with a hyper-specific pain point. Let it sit for 5–10 seconds. Then introduce the product as a natural discovery — not a pitch. Cold audiences self-select in.</div>
+          <div class="emotion-pills">
+            <span class="emotion-pill">Frustration</span>
+            <span class="emotion-pill">Recognition</span>
+            <span class="emotion-pill">Relief</span>
+            <span class="emotion-pill">Hope</span>
+          </div>
+        </div>
+
+        <div class="angle-card">
+          <div class="angle-num">ANGLE 02</div>
+          <h3>Mechanism Revelation</h3>
+          <div class="hook-box">"Most serums do X. This one does Y — and that's the entire difference."</div>
+          <div class="hook-box">"The reason you're not getting results from [category] is [specific gap]."</div>
+          <div class="detail">Lead with the novel mechanism — the specific reason WHY your product works differently. In a saturated market, mechanism differentiation bypasses price comparison entirely. Strongest in supplements, skincare, fitness.</div>
+          <div class="emotion-pills">
+            <span class="emotion-pill">Curiosity</span>
+            <span class="emotion-pill">Education</span>
+            <span class="emotion-pill">Trust</span>
+          </div>
+        </div>
+
+        <div class="angle-card">
+          <div class="angle-num">ANGLE 03</div>
+          <h3>Social Proof at Scale</h3>
+          <div class="hook-box">"Over 40,000 people switched to this — here's why."</div>
+          <div class="hook-box">"Our Trustpilot score is 4.9 after 12,000 reviews. This is what they all say."</div>
+          <div class="detail">Open with volume signals, not single testimonials. Removes credibility friction before the pitch begins. Cold audience distrust is neutralized in the hook itself. Hook rate: 60–70%.</div>
+          <div class="emotion-pills">
+            <span class="emotion-pill">FOMO</span>
+            <span class="emotion-pill">Belonging</span>
+            <span class="emotion-pill">Trust</span>
+            <span class="emotion-pill">Social Proof</span>
+          </div>
+        </div>
+
+        <div class="angle-card">
+          <div class="angle-num">ANGLE 04</div>
+          <h3>Emotional ROI</h3>
+          <div class="hook-box">"This is what 30 days of [product] looks like."</div>
+          <div class="hook-box">"I stopped apologizing for spending money on this when I realized what it cost me NOT to."</div>
+          <div class="detail">TikTok's 2026 data: impulse buying is declining. Consumers now require emotional justification. Sell the identity shift and emotional payoff — not features. Answer: "Who will I become?"</div>
+          <div class="emotion-pills">
+            <span class="emotion-pill">Identity</span>
+            <span class="emotion-pill">Pride</span>
+            <span class="emotion-pill">Transformation</span>
+          </div>
+        </div>
+
+        <div class="angle-card">
+          <div class="angle-num">ANGLE 05</div>
+          <h3>Pattern Interrupt + Curiosity Gap</h3>
+          <div class="hook-box">"Nobody talks about this when they sell you [product]."</div>
+          <div class="hook-box">"This $18 product replaced my $200 routine."</div>
+          <div class="detail">Use an unexpected visual or provocative claim to force the brain to stop scrolling. Opens a loop the brain must close. Best for cold traffic awareness. The curiosity gap creates involuntary engagement.</div>
+          <div class="emotion-pills">
+            <span class="emotion-pill">Curiosity</span>
+            <span class="emotion-pill">Surprise</span>
+            <span class="emotion-pill">FOMO</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="formats" class="tab-content">
+      <table class="formats-table">
+        <thead>
+          <tr><th>Rank</th><th>Format</th><th>Why It Works in 2026</th><th>Fatigue Rate</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="rank-num">#1</td><td><strong>UGC-Style Performance Creative</strong><br><small style="color:var(--muted)">Skits, expert commentary, pattern-interrupt — NOT scripted testimonials</small></td><td>Native to feed, algorithm-favored, high authenticity signal, lower CAC</td><td style="color:var(--orange)">14–18 days</td></tr>
+          <tr><td class="rank-num">#2</td><td><strong>Short-Form Vertical Video / Reels</strong><br><small style="color:var(--muted)">9–15 seconds</small></td><td>90% of Meta inventory is vertical. Dominant awareness format.</td><td style="color:var(--yellow)">3–4 weeks</td></tr>
+          <tr><td class="rank-num">#3</td><td><strong>Carousel Ads</strong></td><td>4.13% CTR in shopping. Allows multi-product storytelling and proof-of-process.</td><td style="color:var(--green)">4–6 weeks</td></tr>
+          <tr><td class="rank-num">#4</td><td><strong>Static Image Ads</strong></td><td>Still drive 60–70% of Meta conversions. Underrated, under-competed, fast to produce.</td><td style="color:var(--green)">Slowest</td></tr>
+          <tr><td class="rank-num">#5</td><td><strong>Talking Head / Founder Direct-to-Camera</strong></td><td>Trust signal. Founder content strong for differentiation and mechanism angles.</td><td style="color:var(--yellow)">3–4 weeks</td></tr>
+          <tr><td class="rank-num">#6</td><td><strong>Before/After (Sequential or Carousel)</strong></td><td>High intent signal. Works best when transformation is visually clear and believable.</td><td style="color:var(--orange)">Medium — dies fast if over-dramatized</td></tr>
+          <tr><td class="rank-num">#7</td><td><strong>Long-Form UGC (45–90 sec)</strong></td><td>Strong for considered purchases: supplements, home goods, premium DTC.</td><td style="color:var(--green)">Slow</td></tr>
+        </tbody>
+      </table>
+      <p style="color:var(--muted); font-size:0.82rem; margin-top:16px;">⚠️ <strong style="color:var(--text)">85% of viewers watch without sound.</strong> Every format must work on silent viewing — burned-in text, expressive visuals, clear motion. Audio amplifies; it does not carry.</p>
+    </div>
+
+    <div id="fatigue" class="tab-content">
+      <p style="color:var(--muted); font-size:0.88rem; margin-bottom:20px;">These patterns are now associated with ad blindness and declining CPAs. Avoid them.</p>
+      <ul class="fatigue-list">
+        <li><div><strong>The Scripted Testimonial UGC</strong><br><span style="color:var(--muted); font-size:0.78rem;">"Hi, I'm [name] and I used to struggle with [X] until I found [product]." Audiences recognize the formula instantly. Lifespan now under 14 days on Meta.</span></div></li>
+        <li><div><strong>Generic FOMO / Scarcity Copy</strong><br><span style="color:var(--muted); font-size:0.78rem;">"Only 3 left!", "Limited time offer" — when not anchored to a real story, audiences scroll past without processing.</span></div></li>
+        <li><div><strong>Polished Studio Creative</strong><br><span style="color:var(--muted); font-size:0.78rem;">Brand-designed, high-production ads underperform raw UGC across virtually all categories. Audiences have learned to ignore "ad-looking" ads.</span></div></li>
+        <li><div><strong>The Day-in-the-Life Product Demo</strong><br><span style="color:var(--muted); font-size:0.78rem;">Overcloned to the point of invisibility. Still viable only with a genuinely novel product.</span></div></li>
+        <li><div><strong>Same Hook Clones</strong><br><span style="color:var(--muted); font-size:0.78rem;">Running multiple ads with the same hook formula but different visuals no longer resets fatigue. The algorithm burns through angle-level repetition, not just visual repetition.</span></div></li>
+        <li><div><strong>Overstated Before/After</strong><br><span style="color:var(--muted); font-size:0.78rem;">Artificially worsened "before" states or implausibly dramatic afters destroy trust. Strong CTR, terrible conversion.</span></div></li>
+        <li><div><strong>Generic Social Proof</strong><br><span style="color:var(--muted); font-size:0.78rem;">"Customers love us!" with no specificity. In 2026, credibility requires named, visual, specific evidence.</span></div></li>
+      </ul>
+      <div style="margin-top:24px; padding:16px; background:var(--card); border-radius:10px; border-left:3px solid var(--yellow);">
+        <strong>Key Fatigue Signal to Monitor:</strong> <span style="color:var(--muted); font-size:0.85rem;">CPM stays stable while CTR drops. That combination means the audience recognizes the ad. Not a targeting issue. Not a bid issue. A creative issue — refresh your angle immediately.</span>
+      </div>
+    </div>
+
+    <div id="objections" class="tab-content">
+      <table class="comp-table">
+        <thead><tr><th>Customer Objection</th><th>Counter-Strategy in Winning Ads</th></tr></thead>
+        <tbody>
+          <tr><td>"Does it actually work?"</td><td>Volume social proof in the HOOK (40K+ customers, 4.9 stars) before the pitch even begins.</td></tr>
+          <tr><td>"Why is this different from everything I've tried?"</td><td>Mechanism revelation angle — name the specific differentiator upfront, before any product mention.</td></tr>
+          <tr><td>"Is this a scam?"</td><td>UGC from visibly non-professional real people. Review montages. TrustPilot screenshots in the ad.</td></tr>
+          <tr><td>"Is it worth the price?"</td><td>Emotional ROI framing — cost per use, cost of NOT solving the problem, identity value comparison.</td></tr>
+          <tr><td>"I need to think about it"</td><td>Scarcity + urgency anchored to a real reason + influencer discount code with visible deadline.</td></tr>
+          <tr><td>"I don't know if this is for me"</td><td>Hyperspecific pain callout in hook — makes the right audience self-select IN before the pitch starts.</td></tr>
+          <tr><td>"I've seen this ad everywhere"</td><td>Rotate the ANGLE, not just the visual. 3–5 distinct angles dramatically outperform visual-only rotation.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<!-- VOICE OF CUSTOMER -->
+<section id="voc">
+  <div class="container">
+    <div class="section-label">Voice of Customer</div>
+    <h2>What Real People Are Saying</h2>
+    <p class="section-sub">Sourced from Amazon reviews, Reddit threads, Trustpilot, and consumer reports. This is the language your ads need to mirror.</p>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('pains')">Pain Quotes</button>
+      <button class="tab" onclick="showTab('desires')">Desire Quotes</button>
+      <button class="tab" onclick="showTab('failed')">Failed Solutions</button>
+      <button class="tab" onclick="showTab('themes')">Key Themes</button>
+    </div>
+
+    <div id="pains" class="tab-content active">
+      <p style="color:var(--muted); font-size:0.85rem; margin-bottom:20px;">Use this language in your hooks. These are the exact words your target customers use when they're frustrated.</p>
+      <ul class="quote-list">
+        <li class="pain">"Exactly six months. Dozens of reviews saying the exact same thing — they die at exactly six months. This can't be a coincidence."<div class="source">Amazon Reviews · Electronics</div></li>
+        <li class="pain">"Companies are literally designing this stuff to break. It's not a bug, it's the business model."<div class="source">Reddit r/Anticonsumption</div></li>
+        <li class="pain">"The supplement industry is saturated with products that overpromise and underdeliver. I've wasted hundreds of dollars trying to fix my sleep."<div class="source">Reddit r/sleep</div></li>
+        <li class="pain">"Sleep is where I have the most unmet needs."<div class="source">NIQ Consumer Wellness Survey 2026</div></li>
+        <li class="pain">"The pillow smelled like chemicals for weeks. I washed it three times and the off-gassing lingered."<div class="source">Amazon Reviews · Sleep</div></li>
+        <li class="pain">"Apple Watch told me I slept fine while I was tossing and turning for hours. These things just don't know what they're measuring."<div class="source">Reddit r/QuantifiedSelf</div></li>
+        <li class="pain">"Reviews can't be trusted. Fake reviews hit 30,000+ upvotes of outrage on Reddit — and the only solutions are clunky browser extensions."<div class="source">Reddit</div></li>
+        <li class="pain">"I'm spending $100–500 per month on services I've completely forgotten about. There's no single place to see them all."<div class="source">Reddit r/personalfinance</div></li>
+        <li class="pain">"Features that used to be free are now behind a paywall. MyFitnessPal just flipped a switch and ruined the app for millions."<div class="source">Reddit · App Stores</div></li>
+        <li class="pain">"They switched materials sometime around 2019 and now they suck."<div class="source">Reddit r/BuyItForLife</div></li>
+        <li class="pain">"There is no product that puts on a duvet cover without a fight. This chore is brutal and no one has fixed it."<div class="source">Mumsnet</div></li>
+        <li class="pain">"Smart baby monitors still can't reliably tell the difference between 'I need you' crying and 'I'm settling myself' sounds."<div class="source">Reddit r/beyondthebump</div></li>
+        <li class="pain">"The cancellation flow is deliberately confusing. You have to call a phone number, stay on hold, then wait 30 days. It's designed to trap you."<div class="source">Trustpilot</div></li>
+        <li class="pain">"All-foam mattresses develop a body valley that pulls your spine out of alignment — then you're stuck fighting the return window."<div class="source">Amazon Reviews · Mattresses</div></li>
+        <li class="pain">"Third-party sellers re-using listings for multiple products to pad their reviews is astonishing — Amazon seems complicit."<div class="source">Amazon / Reddit</div></li>
+      </ul>
+    </div>
+
+    <div id="desires" class="tab-content">
+      <p style="color:var(--muted); font-size:0.85rem; margin-bottom:20px;">These are your product brief. Every item here is something customers are actively looking for and willing to pay for.</p>
+      <ul class="quote-list">
+        <li class="desire">"I want a mattress or pillow that adapts to my actual sleep data in real-time, not just 'medium firm.'"<div class="source">Reddit r/sleep</div></li>
+        <li class="desire">"I want circadian lighting that adjusts automatically room by room across the day — not a $3,000 smart home install."<div class="source">Reddit r/smarthome</div></li>
+        <li class="desire">"I wish there was a supplement stack that was actually personalized to my biomarkers, not a generic formula."<div class="source">Reddit r/Nootropics</div></li>
+        <li class="desire">"AI-powered sleep coaching that connects to my wearable data and gives me weekly actionable changes — not generic tips."<div class="source">Reddit r/QuantifiedSelf</div></li>
+        <li class="desire">"One dashboard that shows every active subscription, what I actually use, and auto-cancels the dead weight."<div class="source">Reddit r/personalfinance</div></li>
+        <li class="desire">"A product review aggregator that works across ALL platforms — Amazon, Trustpilot, Reddit — and flags fake review patterns instantly."<div class="source">Reddit</div></li>
+        <li class="desire">"A browser extension or app that tells me if this exact Amazon ASIN has quality complaints BEFORE I buy it."<div class="source">Reddit r/BuyItForLife</div></li>
+        <li class="desire">"I want product curation from people like me — my actual demographic, my actual lifestyle — not influencers paid to recommend anything."<div class="source">Reddit r/Frugal</div></li>
+        <li class="desire">"A legitimate, science-backed skincare routine curator that ISN'T just trying to sell me a 12-step system."<div class="source">Reddit r/SkincareAddiction</div></li>
+        <li class="desire">"A personalized wellness tracking system that integrates biomarkers, sleep, diet, AND mood — and gives me one simple score with action items."<div class="source">Reddit r/biohackers</div></li>
+        <li class="desire">"Affordable at-home biomarker tests that tell me what to actually supplement — not guesswork or generic wellness packs."<div class="source">Reddit r/Supplements</div></li>
+        <li class="desire">"A machine that puts duvet covers on duvets. I don't understand why this doesn't exist."<div class="source">Mumsnet</div></li>
+        <li class="desire">"I want a TV/streaming device that auto-normalizes volume across all apps and channels so I never touch the remote."<div class="source">Reddit r/cordcutters</div></li>
+      </ul>
+    </div>
+
+    <div id="failed" class="tab-content">
+      <p style="color:var(--muted); font-size:0.85rem; margin-bottom:20px;">These are the solutions customers already tried. Use this to pre-empt objections — name what failed and explain your mechanism is different.</p>
+      <div class="failed-grid">
+        <div class="failed-card">
+          <div class="cat-pill">Sleep</div>
+          <div class="product">Budget Bed-in-a-Box Mattresses</div>
+          <div class="why">Develop body impressions fast. Return process is deliberately onerous. Feel nothing like described online.</div>
+        </div>
+        <div class="failed-card">
+          <div class="cat-pill">Sleep</div>
+          <div class="product">Apple Watch Sleep Tracking</div>
+          <div class="why">Misread active tossing and turning as sleep. No actionable feedback. Customers feel deceived by accuracy claims.</div>
+        </div>
+        <div class="failed-card">
+          <div class="cat-pill">Sleep</div>
+          <div class="product">Generic Sleep Supplements</div>
+          <div class="why">Not personalized. "Wasted hundreds trying different formulas." Melatonin tolerance builds quickly. No biomarker basis.</div>
+        </div>
+        <div class="failed-card">
+          <div class="cat-pill">Fitness</div>
+          <div class="product">MyFitnessPal (post-2022)</div>
+          <div class="why">Was best-in-class. Then paywalled core features overnight. Mass exodus. Still cited in 2026 as a betrayal that burned trust.</div>
+        </div>
+        <div class="failed-card">
+          <div class="cat-pill">Smart Home</div>
+          <div class="product">Generic Smart Lighting Systems</div>
+          <div class="why">Expensive to install. Require a hub. Don't auto-adapt to circadian rhythms. "Circadian lighting is still a $3K project."</div>
+        </div>
+        <div class="failed-card">
+          <div class="cat-pill">Durability</div>
+          <div class="product">ExOfficio Underwear (post-2019)</div>
+          <div class="why">Company changed materials ~2019. Loyal customers abandoned the brand entirely. "Old ones lasted. New ones don't."</div>
+        </div>
+        <div class="failed-card">
+          <div class="cat-pill">Electronics</div>
+          <div class="product">Amazon Renewed Devices</div>
+          <div class="why">Resold customer returns labeled "New." No real quality control. Customers receive devices with obvious prior use and defects.</div>
+        </div>
+        <div class="failed-card">
+          <div class="cat-pill">Skincare</div>
+          <div class="product">LED Masks / Pore Vacuums</div>
+          <div class="why">"More intensity ≠ better results." Poorly designed, some cause harm. No personalized guidance. Customers feel burned.</div>
+        </div>
+        <div class="failed-card">
+          <div class="cat-pill">Baby</div>
+          <div class="product">Standard Sound Baby Monitors</div>
+          <div class="why">Cannot distinguish distress crying from self-soothing. Parents over-interrupted at night or under-respond to real distress.</div>
+        </div>
+        <div class="failed-card">
+          <div class="cat-pill">Subscriptions</div>
+          <div class="product">Subscription Tracking Apps</div>
+          <div class="why">Incomplete. Miss bank-level visibility. Don't auto-cancel. Don't negotiate pricing. Customers still feel out of control.</div>
+        </div>
+        <div class="failed-card">
+          <div class="cat-pill">Supplements</div>
+          <div class="product">Male Enhancement / Fat Burn Supps</div>
+          <div class="why">Saturated with overpromising labels. Weak or no clinical evidence. Customers lose money repeatedly with zero results.</div>
+        </div>
+        <div class="failed-card">
+          <div class="cat-pill">Productivity</div>
+          <div class="product">All-in-One Productivity Suites</div>
+          <div class="why">Bloated. Require total workflow change. Developers specifically want narrow-scope one-problem tools. Complexity kills adoption.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="themes" class="tab-content">
+      <div class="whitespace-grid">
+        <div class="ws-card">
+          <div class="ws-icon">🔓</div>
+          <h3>The Trust Deficit</h3>
+          <p>Across Amazon, supplements, reviews, and subscriptions — the dominant emotion is <em>betrayal</em>. Consumers feel deceived by platforms, brands, and algorithms. They will pay a significant premium for verified authenticity.</p>
+        </div>
+        <div class="ws-card">
+          <div class="ws-icon">🎯</div>
+          <h3>The Personalization Gap</h3>
+          <p>Consumers in wellness, sleep, skincare, and fitness are rejecting one-size-fits-all solutions. They want products calibrated to their specific data — not generic formulas sold to everyone.</p>
+        </div>
+        <div class="ws-card">
+          <div class="ws-icon">🔧</div>
+          <h3>The Durability Nostalgia</h3>
+          <p>"They don't make things like they used to" is near-universal in 2026. Consumers across all income levels are willing to pay significantly more for verified durability and repairability.</p>
+        </div>
+        <div class="ws-card">
+          <div class="ws-icon">💸</div>
+          <h3>The Hidden Cost Creep</h3>
+          <p>Subscriptions, paywalls, and auto-renewals create ambient financial pain. Consumers feel powerless and surveilled rather than served. "Subscription-free" is now a genuine positioning advantage.</p>
+        </div>
+        <div class="ws-card">
+          <div class="ws-icon">🏠</div>
+          <h3>The Domestic Labor Gap</h3>
+          <p>Mundane, unresolved household tasks (laundry, duvet covers, noise management) represent genuine frustration with no adequate product solutions — especially strong among parents and time-poor professionals.</p>
+        </div>
+        <div class="ws-card">
+          <div class="ws-icon">🧪</div>
+          <h3>The Wellness Credibility Crisis</h3>
+          <p>The supplement and wellness category has eroded consumer trust so thoroughly that even legitimate products face a "prove it" battle. Science-validated, biomarker-personalized alternatives command strong WTP.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STRATEGY -->
+<section id="strategy">
+  <div class="container">
+    <div class="section-label">Go-To-Market</div>
+    <h2>Full Launch Strategy</h2>
+    <p class="section-sub">The complete playbook for the #1 pick — K-Beauty Skin-Brightening Bundle.</p>
+
+    <div class="strategy-box">
+      <h3>The Mechanism You Own</h3>
+      <p style="color:var(--muted); font-size:0.88rem; margin-top:4px;">Position this as the only product that combines all three clinically-proven actives in a single 30-day challenge kit.</p>
+      <div class="mechanism">
+        "Triple-Action Brightening" — Kojic Acid + Niacinamide + Tranexamic Acid<br>
+        <span style="font-size:0.82rem; font-weight:400; color:var(--muted);">Korean clinical science. No filler ingredients. No subscription trap. Just the three actives dermatologists actually use.</span>
+      </div>
+
+      <div class="strategy-steps">
+        <div class="step">
+          <div class="step-num">STEP 01</div>
+          <h4>Source the Product</h4>
+          <p>Find a Korean or US cosmetic manufacturer offering private-label Kojic Acid + Niacinamide + Tranexamic Acid. Target COGS under $8 for bundle at $55 retail.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 02</div>
+          <h4>Launch TikTok Shop First</h4>
+          <p>Recruit 8–12 micro-creators (10K–200K followers). Run "30-day skin challenge" angle. Use GMV Max campaign. Target 10%+ in-app conversion rate.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 03</div>
+          <h4>Capture Amazon Search</h4>
+          <p>TikTok virality spikes Amazon searches within days. FBA listing goes live before TikTok launch. Intercept the demand wave — don't let competitors capture it.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 04</div>
+          <h4>Build Shopify DTC</h4>
+          <p>Own the subscription layer. Challenge kit = entry. Monthly refill = $22/month LTV engine. Email sequence educates on mechanism and drives repeat purchase.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">STEP 05</div>
+          <h4>Scale Meta Ads</h4>
+          <p>Mechanism Revelation angle + Before/After carousel. 1 campaign, 3 ad sets, 5 creatives. Refresh angle every 3 weeks. Scale winners with Meta Advantage+.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:24px;">Bundle Architecture</h3>
+    <div class="bundle-grid">
+      <div class="bundle-card">
+        <h4>Entry SKU</h4>
+        <p>Single serum — Kojic Acid + Niacinamide</p>
+        <div class="price">$28–34</div>
+        <div class="price-sub">Amazon entry / TikTok impulse</div>
+        <div class="margin-pill">~60% margin</div>
+      </div>
+      <div class="bundle-card hero">
+        <h4>30-Day Challenge Kit</h4>
+        <p>Serum + body lotion + overnight mask</p>
+        <div class="price">$55–65</div>
+        <div class="price-sub">Hero bundle — highest AOV</div>
+        <div class="margin-pill">~65% margin</div>
+      </div>
+      <div class="bundle-card">
+        <h4>Subscribe & Save Refill</h4>
+        <p>Monthly active ingredient refill pack</p>
+        <div class="price">$22/mo</div>
+        <div class="price-sub">LTV engine — post-challenge</div>
+        <div class="margin-pill">~70% margin</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <h3 style="font-size:1.2rem; font-weight:800; margin-bottom:24px;">Channel Sequence</h3>
+    <div class="channels-list">
+      <div class="channel-card">
+        <div class="channel-icon">📱</div>
+        <div>
+          <div class="channel-order">CHANNEL 1 — LAUNCH HERE</div>
+          <h4>TikTok Shop</h4>
+          <p>Demand generator. In-app checkout 10%+ conversion. Creator collective drives viral reach. GMV Max campaign scales winners automatically.</p>
+        </div>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon">📦</div>
+        <div>
+          <div class="channel-order">CHANNEL 2 — CAPTURE DEMAND</div>
+          <h4>Amazon FBA</h4>
+          <p>Demand catcher. Go live before TikTok launch. Intercept search spikes from TikTok virality. Subscribe & Save enrollment for LTV.</p>
+        </div>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon">🛒</div>
+        <div>
+          <div class="channel-order">CHANNEL 3 — OWN THE LTV</div>
+          <h4>Shopify DTC</h4>
+          <p>Own the subscription relationship. Higher margins than Amazon. Email/SMS flows nurture repeat purchase. Full customer data ownership.</p>
+        </div>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon">📣</div>
+        <div>
+          <div class="channel-order">CHANNEL 4 — SCALE</div>
+          <h4>Meta Ads (Facebook/Instagram)</h4>
+          <p>Mechanism Revelation + Before/After creative. Cold traffic prospecting + DPA retargeting (3–5x ROAS). Scale after TikTok proof-of-concept.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p style="margin-bottom:8px;">Market Intelligence Report — April 14, 2026</p>
+    <p>Data sourced from: Shopify, Amazon Seller Labs, AMZScout, TikTok NewsRoom, Meta Ads intelligence, NIQ, CivicScience, McKinsey, Bank of America, Reddit, Trustpilot, and 80+ live web sources.</p>
+  </div>
+</footer>
+
+<script>
+  function showTab(id) {
+    // Find the parent section
+    const el = document.getElementById(id);
+    const parent = el.closest('section') || document.body;
+
+    // Deactivate all tabs and contents within same tab group
+    const allContents = parent.querySelectorAll('.tab-content');
+    const allTabs = parent.querySelectorAll('.tab');
+
+    allContents.forEach(c => c.classList.remove('active'));
+    allTabs.forEach(t => t.classList.remove('active'));
+
+    el.classList.add('active');
+
+    // Activate the button that triggered this
+    event.target.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
